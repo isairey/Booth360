@@ -1,70 +1,157 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { Tabs } from 'expo-router';
+import {
+  CalendarDays,
+  Camera,
+  Images,
+  Settings,
+} from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+const COLORS = {
+  background: '#101210',
+  surface: '#1C211C',
+  primary: '#B2E85A',
+  text: '#F5F7F2',
+  inactive: '#879084',
+  border: '#303730',
+};
 
+export default function TabsLayout() {
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+  screenOptions={{
+    sceneStyle: styles.scene,
+        headerShown: false,
+
+        tabBarActiveTintColor: COLORS.primary,
+        tabBarInactiveTintColor: COLORS.inactive,
+
+        tabBarStyle: styles.tabBar,
+        tabBarLabelStyle: styles.tabBarLabel,
+        tabBarItemStyle: styles.tabBarItem,
+
+        tabBarHideOnKeyboard: true,
+
+        tabBarShowLabel: true,
+        tabBarAllowFontScaling: false,
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
+          title: 'Cámara',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[
+              styles.iconContainer,
+              focused && styles.activeIconContainer,
+            ]}>
+              <Camera
+                size={22}
+                color={color}
+                strokeWidth={focused ? 2.5 : 1.8}
+              />
+            </View>
           ),
         }}
       />
+
       <Tabs.Screen
-        name="two"
+        name="events"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
+          title: 'Eventos',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[
+              styles.iconContainer,
+              focused && styles.activeIconContainer,
+            ]}>
+              <CalendarDays
+                size={22}
+                color={color}
+                strokeWidth={focused ? 2.5 : 1.8}
+              />
+            </View>
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="gallery"
+        options={{
+          title: 'Galería',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[
+              styles.iconContainer,
+              focused && styles.activeIconContainer,
+            ]}>
+              <Images
+                size={22}
+                color={color}
+                strokeWidth={focused ? 2.5 : 1.8}
+              />
+            </View>
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Ajustes',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[
+              styles.iconContainer,
+              focused && styles.activeIconContainer,
+            ]}>
+              <Settings
+                size={22}
+                color={color}
+                strokeWidth={focused ? 2.5 : 1.8}
+              />
+            </View>
           ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  scene: {
+    backgroundColor: COLORS.background,
+  },
+
+  tabBar: {
+    height: 70,
+    backgroundColor: COLORS.surface,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+    paddingTop: 6,
+    paddingBottom: 6,
+    elevation: 0,
+  },
+
+  tabBarLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    marginTop: 2,
+  },
+
+  tabBarItem: {
+    paddingVertical: 2,
+  },
+
+  iconContainer: {
+    width: 42,
+    height: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+  },
+
+  activeIconContainer: {
+    backgroundColor: '#303B25',
+  },
+});
+
+
