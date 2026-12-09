@@ -2,22 +2,24 @@
 {
   "expo": {
     "name": "Booth360",
-    "slug": "Booth360",
+    "slug": "booth360",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "booth360",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
 
     "ios": {
+      "bundleIdentifier": "com.booth360.app",
       "supportsTablet": true,
-      "userInterfaceStyle": "dark"
+      "userInterfaceStyle": "light"
     },
 
     "android": {
-      "userInterfaceStyle": "dark",
+      "package": "com.booth360.app",
+      "userInterfaceStyle": "light",
       "adaptiveIcon": {
-        "backgroundColor": "#101210",
+        "backgroundColor": "#F4F3EF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -39,14 +41,33 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#101210"
+          "backgroundColor": "#F4F3EF"
         }
       ],
       "expo-sqlite",
       "expo-secure-store",
       "expo-web-browser",
       "expo-sharing",
-      "expo-video"
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Booth360 necesita acceder a la cámara para grabar videos de eventos.",
+          "microphonePermission": "Booth360 necesita acceder al micrófono para grabar audio.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Booth360 necesita acceder a tus fotos y videos.",
+          "savePhotosPermission": "Booth360 necesita guardar tus videos en la galería.",
+          "granularPermissions": [
+            "photo",
+            "video"
+          ]
+        }
+      ]
     ],
 
     "experiments": {
