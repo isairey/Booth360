@@ -1,39 +1,43 @@
 
 import {
-    ArrowLeft,
-    CalendarDays,
-    CheckCircle2,
-    Clock3,
-    Cloud,
-    CloudOff,
-    Edit3,
-    FolderOpen,
-    HardDrive,
-    Images,
-    MapPin,
-    MoreVertical,
-    RefreshCw,
-    Trash2,
-    Video,
-    Wifi
+  ArrowLeft,
+  CalendarDays,
+  CheckCircle2,
+  Clock3,
+  Cloud,
+  CloudOff,
+  Edit3,
+  FolderOpen,
+  HardDrive,
+  Images,
+  MapPin,
+  MoreVertical,
+  RefreshCw,
+  Trash2,
+  Video,
+  Wifi
 } from 'lucide-react-native';
-import { useCallback, useMemo } from 'react';
 import {
-    ActivityIndicator,
-    Image,
-    Pressable,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  useCallback,
+  useMemo,
+  type ReactNode,
+} from 'react';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 
 import { useEvent } from '../hooks/useEvent';
 import type {
-    Event,
-    EventStatus,
-    EventSyncStatus,
+  Event,
+  EventStatus,
+  EventSyncStatus,
 } from '../types/event.types';
 
 interface EventDetailsScreenProps {
@@ -173,8 +177,8 @@ function DetailSection({
   action,
 }: {
   title: string;
-  children: React.ReactNode;
-  action?: React.ReactNode;
+  children: ReactNode;
+action?: ReactNode;
 }) {
   return (
     <View style={styles.section}>
@@ -194,7 +198,7 @@ function InfoRow({
   value,
   valueColor,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   value: string;
   valueColor?: string;
@@ -219,7 +223,7 @@ function StatCard({
   label,
   accent,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   value: string | number;
   label: string;
   accent?: string;
@@ -243,7 +247,7 @@ function ActionButton({
   variant = 'secondary',
   disabled = false,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   onPress?: () => void;
   variant?: 'primary' | 'secondary' | 'danger';
